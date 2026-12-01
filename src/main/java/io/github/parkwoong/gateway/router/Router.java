@@ -5,15 +5,12 @@ import static org.springframework.web.reactive.function.server.RouterFunctions.r
 
 import io.github.parkwoong.gateway.handler.CacheEvictor;
 
-import lombok.RequiredArgsConstructor;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.function.server.RouterFunction;
 import org.springframework.web.reactive.function.server.ServerResponse;
 
 @Configuration
-@RequiredArgsConstructor
 public class Router {
     @Bean
     RouterFunction<ServerResponse> cacheEvict(CacheEvictor handler) {

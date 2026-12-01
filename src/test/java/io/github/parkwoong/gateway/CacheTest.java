@@ -2,8 +2,8 @@ package io.github.parkwoong.gateway;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import io.github.parkwoong.gateway.backend.Backend;
-import io.github.parkwoong.gateway.backend.BackendRepository;
+import io.github.parkwoong.gateway.cache.CachedItem;
+import io.github.parkwoong.gateway.cache.CachedItemRepository;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,15 +13,14 @@ import javax.cache.CacheManager;
 
 @SpringBootTest
 class CacheTest {
-    @Autowired BackendRepository repository;
+    @Autowired CachedItemRepository repository;
     @Autowired CacheManager manager;
 
     @Test
     void loadsReadOnlyEntityAndCacheManager() {
-        Backend row = Backend.with("http://localhost:9090");
-        row.setPattern("/sample");
+        CachedItem row = new CachedItem("sample", "hello");
         repository.saveAndFlush(row);
-        assertEquals("/sample", repository.findById("/sample").get().getPattern());
+        assertEquals("hello", repository.findById("sample").get().getValue());
         assertNotNull(manager);
     }
 }

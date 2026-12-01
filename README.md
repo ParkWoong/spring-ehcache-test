@@ -9,10 +9,9 @@
 ```text
 pom.xml
 src/main/java/io/github/parkwoong/gateway/Application.java
-src/main/java/io/github/parkwoong/gateway/backend/Backend.java
-src/main/java/io/github/parkwoong/gateway/backend/BackendRepository.java
+src/main/java/io/github/parkwoong/gateway/cache/CachedItem.java
+src/main/java/io/github/parkwoong/gateway/cache/CachedItemRepository.java
 src/main/java/io/github/parkwoong/gateway/config/CacheConfig.java
-src/main/java/io/github/parkwoong/gateway/config/HashMapConverter.java
 src/main/java/io/github/parkwoong/gateway/handler/CacheEvictor.java
 src/main/java/io/github/parkwoong/gateway/router/Router.java
 src/main/resources/application.properties
@@ -22,9 +21,9 @@ src/test/java/io/github/parkwoong/gateway/CacheTest.java
 
 ### Code explanation
 
-CacheConfig creates a JCache CacheManager from ehcache.xml. Backend has Hibernate READ_ONLY
-cache annotations. CacheEvictor exposes a local cache eviction route. CacheTest saves and reads
-a sample entity and checks CacheManager startup.
+CacheConfig creates a JCache CacheManager from ehcache.xml. CachedItem is a small H2 entity with
+Hibernate READ_ONLY cache annotations. CachedItemRepository reads it by ID. CacheEvictor exposes
+a local cache eviction route. CacheTest saves and reads an item and checks CacheManager startup.
 
 ### Run and test
 
@@ -66,10 +65,9 @@ false
 ```text
 pom.xml
 src/main/java/io/github/parkwoong/gateway/Application.java
-src/main/java/io/github/parkwoong/gateway/backend/Backend.java
-src/main/java/io/github/parkwoong/gateway/backend/BackendRepository.java
+src/main/java/io/github/parkwoong/gateway/cache/CachedItem.java
+src/main/java/io/github/parkwoong/gateway/cache/CachedItemRepository.java
 src/main/java/io/github/parkwoong/gateway/config/CacheConfig.java
-src/main/java/io/github/parkwoong/gateway/config/HashMapConverter.java
 src/main/java/io/github/parkwoong/gateway/handler/CacheEvictor.java
 src/main/java/io/github/parkwoong/gateway/router/Router.java
 src/main/resources/application.properties
@@ -79,9 +77,10 @@ src/test/java/io/github/parkwoong/gateway/CacheTest.java
 
 ### 코드 설명
 
-CacheConfig가 ehcache.xml로 JCache CacheManager를 생성한다. Backend에는
-Hibernate READ_ONLY 캐시 애너테이션이 있다. CacheEvictor는 로컬 캐시 삭제 경로를 제공한다.
-CacheTest는 샘플 엔티티 저장·조회와 CacheManager 시작을 확인한다.
+CacheConfig가 ehcache.xml로 JCache CacheManager를 생성한다. CachedItem은 ID와 값만
+가진 H2 엔티티이며 Hibernate READ_ONLY 캐시를 사용한다. CachedItemRepository가
+ID로 조회한다. CacheEvictor는 로컬 캐시 삭제 경로를 제공한다. CacheTest는 항목
+저장·조회와 CacheManager 시작을 확인한다.
 
 ### 실행과 테스트
 
