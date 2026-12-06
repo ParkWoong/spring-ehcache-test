@@ -5,16 +5,20 @@ import static org.junit.jupiter.api.Assertions.*;
 import io.github.parkwoong.gateway.cache.CachedItem;
 import io.github.parkwoong.gateway.cache.CachedItemRepository;
 
+import lombok.RequiredArgsConstructor;
+
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.TestConstructor;
 
 import javax.cache.CacheManager;
 
 @SpringBootTest
+@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
+@RequiredArgsConstructor
 class CacheTest {
-    @Autowired CachedItemRepository repository;
-    @Autowired CacheManager manager;
+    private final CachedItemRepository repository;
+    private final CacheManager manager;
 
     @Test
     void loadsReadOnlyEntityAndCacheManager() {
